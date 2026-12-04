@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import MarketCard, { BuyButtons, MarketSummary, isLive, multiplier, fmtX, pctOf, timeLeft } from "@/components/MarketCard";
 import { MarketImage, OddsChart, colorFor, isBinary } from "@/components/Visuals";
 import { useMarkets, useActivity, ago } from "@/components/useMarkets";
+import { HowItWorks, EarningsCalc, EndingSoon, TopPeople, HomeFaq } from "@/components/HomeSections";
 import { CATEGORIES } from "@/lib/categories";
 import { fmtUsdc } from "@/lib/rules";
 import { shortAddr } from "@/lib/clientTx";
@@ -134,8 +135,14 @@ export default function Home() {
           : <div className="grid">{shown.slice(0, 12).map((m) => <MarketCard key={m.id} m={m} />)}</div>}
       </section>
 
+      <HowItWorks />
+      <EndingSoon markets={list} />
+      <EarningsCalc />
+      <TopPeople />
+      <HomeFaq />
+
       <div className="band">
-        <div><h3>Earn from the markets you start</h3><p>Set a creator fee of up to 20% of the pot. It&apos;s paid to your wallet the moment you resolve.</p></div>
+        <div><h3>Your next post could be a market</h3><p>Paste a link, pick a draft, and launch in about a minute.</p></div>
         <Link href="/create" className="btn">Create a market</Link>
       </div>
     </main>
