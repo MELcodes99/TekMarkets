@@ -1,10 +1,13 @@
 import { db } from "@/lib/supabase";
 import { ok, fail, errMsg } from "@/lib/http";
+import { aiLimit, limit, clientIp } from "@/lib/rateLimit";
 
 const TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
 
 export async function POST(req: Request) {
   try {
+    const slow = limit(`up:${clientIp(req)}`, 10, 60_000) || limit(`up-day:${clientIp(req)}`, 60, 86_400_000);
+    if (slow) return fail(slow, 429);
     const form = await req.formData();
     const file = form.get("file");
     if (!(file instanceof File)) return fail("No file uploaded");

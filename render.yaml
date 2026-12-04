@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: tekmarkets
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/markets
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: MAX_PAYOUT_UNITS
+        value: "500000000"
+      - key: NEXT_PUBLIC_CLUSTER
+        value: mainnet-beta
+      - key: NEXT_PUBLIC_USDC_MINT
+        value: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: TREASURY_SECRET_KEY
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: NEXT_PUBLIC_RPC_URL
+        sync: false
+      - key: NEXT_PUBLIC_TREASURY_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_FEE_WALLET_ADDRESS
+        sync: false
