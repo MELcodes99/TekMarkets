@@ -481,3 +481,87 @@ input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; b
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); border: 3px solid #dfe8ff; box-shadow: 0 1px 4px rgba(0,0,0,.6); cursor: pointer; }
 input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 3px solid #dfe8ff; cursor: pointer; }
 input[type="range"]::-moz-range-progress { background: var(--blue); height: 6px; border-radius: 99px; }
+
+/* ================= v5: mobile fixes ================= */
+.chart-box { width: 100%; min-width: 0; overflow: hidden; }
+.top-split > *, .f-body > *, .layout > *, .create-grid > *, .two-col > *, .calc > *, .faq-grid > *, .hero > * { min-width: 0; }
+html, body { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+
+@media (max-width: 680px) {
+  .wrap { padding: 0 14px; }
+  header.top .wrap { height: 56px; gap: 10px; }
+  .logo { font-size: 16px; }
+  .logo img { width: 26px; }
+  .wallet-adapter-button-trigger { height: 34px !important; padding: 0 10px !important; font-size: 12px !important; }
+  .mobile-nav { padding: 6px 14px; }
+
+  .home { padding-top: 14px; }
+  .postbar { padding: 16px; gap: 14px; }
+  .postbar::after { width: 160px; height: 140px; right: -30px; top: -40px; }
+  .postbar h1 { font-size: 20px; }
+  .postbar p { font-size: 13px; }
+  .pb-input input { font-size: 16px; } /* stops iOS zooming on focus */
+  .catbar { margin: 14px -14px 12px; padding: 0 14px 2px; }
+  .catbar button { padding: 6px 11px; font-size: 13px; }
+
+  .featured { padding: 14px; min-height: 0; }
+  .f-head { gap: 10px; }
+  .thumb.lg { width: 44px; height: 44px; }
+  .f-title { font-size: 18px; }
+  .f-meta { font-size: 12px; gap: 6px; }
+  .f-body { margin-top: 12px; gap: 12px; }
+  .f-side { padding-top: 0; }
+  .legend { font-size: 12px; gap: 10px; }
+  .feed { min-height: 330px; }
+  .feed-row { padding: 9px 14px; }
+
+  .section { margin-top: 30px; }
+  .section-title { font-size: 17px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .mcard .top { padding: 14px 14px 10px; }
+  .mcard .body { padding: 0 14px 12px; }
+  .mcard .foot { padding: 10px 14px; font-size: 12px; }
+  .buy { padding: 8px 6px; }
+  .buy b { font-size: 18px; }
+
+  .page-title { font-size: 22px; }
+  .page-sub { font-size: 14px; margin-bottom: 18px; }
+  .layout { padding: 16px 0 50px; gap: 14px; }
+  .panel-body { padding: 14px; }
+  .panel-head { padding: 12px 14px; }
+  .mhead { gap: 12px; margin-bottom: 12px; }
+  .orow { padding: 11px 14px; gap: 10px; grid-template-columns: 10px minmax(0, 1fr) 52px; }
+  .orow .pc { font-size: 17px; }
+  .mstats > div { padding: 12px 14px; }
+  .mstats .stat-v { font-size: 16px; }
+  .activity div.r { padding: 9px 14px; font-size: 13px; gap: 10px; }
+
+  .statband > div { padding: 14px 16px; }
+  .stat-v { font-size: 20px; }
+  .calc-copy, .calc-out { padding: 18px; }
+  .flow-step { padding: 16px; }
+  .strip { grid-auto-columns: 78%; margin: 0 -14px; padding: 0 14px 4px; }
+  .lb-row { padding: 10px 14px; }
+  .band { padding: 20px; margin: 36px 0 50px; }
+  .band h3 { font-size: 18px; }
+  .optrow { grid-template-columns: 10px 1fr 84px 34px; gap: 6px; }
+  .stepper { flex-wrap: wrap; }
+  input.field, textarea.field, select.field { font-size: 16px; } /* stops iOS zoom */
+  .table th, .table td { padding: 10px; }
+  footer.foot .wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* Mobile: wallet button right-aligned, sticky bet bar, shorter activity */
+.right { margin-left: auto; }
+.mbar { display: none; }
+@media (max-width: 960px) {
+  .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(10, 17, 32, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -10px rgba(0,0,0,.7); }
+  .mbar-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .mbar-info b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mbar .btn { flex: none; padding: 11px 22px; }
+  .layout { padding-bottom: 90px; }
+  #betbox { scroll-margin-top: 120px; }
+  .activity div.r:nth-child(n+12) { display: none; }
+}

@@ -243,6 +243,12 @@ function MarketInner() {
           {done && <p className="success">{done}</p>}
           {error && <p className="err">{error}</p>}
         </aside>
+        {live && (
+          <div className="mbar">
+            <div className="mbar-info"><span className="note">Betting on</span><b style={{ color: colorFor(m.options, option) }}>{m.options[option]}</b></div>
+            <button className="btn" onClick={() => document.getElementById("betbox")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Place a bet</button>
+          </div>
+        )}
       </div>
     </main>
   );

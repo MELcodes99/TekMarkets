@@ -84,23 +84,24 @@ export function Sparkline({ history, idx, color, w = 120, h = 34 }: { history: P
 /** Full odds chart for every outcome over time. */
 export function OddsChart({ history, options, height = 240 }: { history: Point[]; options: string[]; height?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [W, setW] = useState(760);
+  const [W, setW] = useState(0);
   useEffect(() => {
     if (!ref.current) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.round(e.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => setW(Math.max(240, Math.round(e.contentRect.width))));
     ro.observe(ref.current);
     return () => ro.disconnect();
   }, []);
   const H = height, pl = 4, pr = 40, pt = 10, pb = 24;
   if (!history || history.length < 1) return <div className="chart-empty">The chart fills in as bets come in.</div>;
+  if (!W) return <div ref={ref} className="chart-box" style={{ height: H }} />;
   const pts = history.length === 1 ? [history[0], { ...history[0], t: Date.now() }] : [...history, { ...history[history.length - 1], t: Date.now() }];
   const t0 = pts[0].t, t1 = Math.max(pts[pts.length - 1].t, t0 + 1);
   const x = (t: number) => pl + ((t - t0) / (t1 - t0)) * (W - pl - pr);
   const y = (p: number) => pt + (1 - p) * (H - pt - pb);
   const fmt = (t: number) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   return (
-    <div ref={ref} style={{ width: "100%" }}>
-    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="chart">
+    <div ref={ref} className="chart-box">
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} className="chart">
       {[0, 0.25, 0.5, 0.75, 1].map((g) => (
         <g key={g}>
           <line x1={pl} x2={W - pr} y1={y(g)} y2={y(g)} stroke="#1a2740" strokeDasharray={g === 0 || g === 1 ? "" : "3 4"} />
