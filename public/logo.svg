@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 300 810 492" fill="none">
+  <defs>
+    <linearGradient id="tk" x1="346" y1="308" x2="1100" y2="786" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1DFFB4"/>
+      <stop offset="0.38" stop-color="#00D2F5"/>
+      <stop offset="0.68" stop-color="#0A5CFF"/>
+      <stop offset="1" stop-color="#6A00FF"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#tk)">
+    <polygon points="489,308 1145,308 1000,450 346,450"/>
+    <rect x="707" y="450" width="113" height="336"/>
+    <polygon points="390,644 510,582 510,786 390,786"/>
+    <polygon points="548,561 661,501 661,786 548,786"/>
+    <polygon points="866,500 975,500 975,706 866,785"/>
+  </g>
+</svg>
