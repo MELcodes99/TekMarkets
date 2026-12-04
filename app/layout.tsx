@@ -13,7 +13,6 @@ import Nav from "@/components/Nav";
 export const metadata: Metadata = {
   title: "TekMarkets: prediction markets from any post",
   description: "Turn any post on X into a prediction market. Bet and cash out in USDC on Solana.",
-  icons: { icon: "/logo.svg" },
 };
 
 const cluster = process.env.NEXT_PUBLIC_CLUSTER || "mainnet-beta";
